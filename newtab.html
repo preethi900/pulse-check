@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseCheck — New Tab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="newtab.css" />
+</head>
+
+<body>
+
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="nt-container">
+        <nav class="nt-nav">
+            <div class="nt-logo">
+                <div class="nt-pulse-dot"></div>
+                PulseCheck
+            </div>
+            <div class="nt-time" id="ntTime"></div>
+        </nav>
+
+        <main class="nt-main">
+            <div class="nt-greeting" id="ntGreeting">
+                <span id="ntGreetingText">Good morning</span>&nbsp;<span id="ntGreetingName"></span>
+            </div>
+
+            <div class="nt-phase-badge" id="ntPhaseBadge"></div>
+
+            <div class="nt-quote-wrap">
+                <div class="nt-loading" id="ntLoading">
+                    <div class="nt-spinner"></div>
+                </div>
+                <div class="nt-quote" id="ntQuote" style="display:none;">
+                    <p class="nt-quote-text" id="ntQuoteText"></p>
+                    <p class="nt-quote-author" id="ntQuoteAuthor"></p>
+                </div>
+            </div>
+
+            <div class="nt-intention-card" id="ntIntentionCard">
+                <div class="nt-intention-header">
+                    <span class="nt-intention-icon">✦</span>
+                    <span class="nt-intention-title">Daily Intention</span>
+                    <button class="nt-intention-save" id="ntIntentionSaveBtn">Save</button>
+                </div>
+                <div class="nt-intention-row">
+                    <label class="nt-intention-label" for="ntIntentionFocus">🎯 Today I want to</label>
+                    <input type="text" id="ntIntentionFocus" class="nt-intention-input"
+                        placeholder="accomplish one thing..." maxlength="100" />
+                </div>
+                <div class="nt-intention-divider"></div>
+                <div class="nt-intention-row">
+                    <label class="nt-intention-label" for="ntIntentionWin">🌟 I'm proud I</label>
+                    <input type="text" id="ntIntentionWin" class="nt-intention-input"
+                        placeholder="fill this in at day's end..." maxlength="100" />
+                </div>
+            </div>
+
+            <button class="nt-stuck-btn" id="ntStuckBtn">
+                ☕ Take a Break
+            </button>
+
+            <div class="nt-reset-panel" id="ntResetPanel" style="display:none;">
+                <div class="nt-reset-content" id="ntResetContent"></div>
+                <button class="nt-close-reset" id="ntCloseReset">✓ I feel better</button>
+            </div>
+        </main>
+
+        <footer class="nt-footer">
+            <span class="nt-footer-text">Made with 🌿 by PulseCheck</span>
+            <button class="nt-refresh" id="ntRefresh">↻ New quote</button>
+        </footer>
+    </div>
+
+    <script src="newtab.js"></script>
+</body>
+
+</html>

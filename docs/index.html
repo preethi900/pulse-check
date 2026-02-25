@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseCheck — Your Daily Mindfulness Companion</title>
+    <meta name="description"
+        content="Context-aware motivation and mindfulness — adapted to your time of day. Set intentions, enter deep focus, and take mindful breaks." />
+
+    <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="app" id="app">
+
+        <!-- ── Nav bar ─────────────────────────────────────────── -->
+        <nav class="nav">
+            <div class="nav-logo">
+                <div class="pulse-dot"></div>
+                <span>PulseCheck</span>
+            </div>
+            <div class="nav-right">
+                <div class="clock" id="clock"></div>
+                <button class="phase-btn" id="phaseBtn" title="Click to start Deep Focus">Loading…</button>
+                <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+            </div>
+        </nav>
+
+        <!-- ── Deep Focus banner ────────────────────────────────── -->
+        <div class="focus-toast" id="focusToast" style="display:none;">
+            <span class="focus-toast-icon">🔕</span>
+            <span class="focus-toast-text">Deep Focus — Notifications Silenced</span>
+            <span class="focus-toast-timer" id="focusTimer">20:00</span>
+            <button class="focus-end-btn" id="focusEndBtn">Turn off</button>
+        </div>
+
+        <!-- ── Main content ─────────────────────────────────────── -->
+        <main class="main">
+
+            <!-- Greeting -->
+            <div class="greeting-pill">
+                <span class="greeting-sub" id="greetingTime">Good morning</span>
+                <span class="greeting-sep"></span>
+                <span class="greeting-name" id="greetingName"></span>
+            </div>
+
+            <!-- Phase badge -->
+            <div class="phase-badge" id="phaseBadge"></div>
+
+            <!-- Quote -->
+            <div class="quote-wrap" id="quoteWrap">
+                <div class="quote-spinner" id="quoteSpinner"></div>
+                <div class="quote-block" id="quoteBlock" style="display:none;">
+                    <p class="quote-text" id="quoteText"></p>
+                    <p class="quote-author" id="quoteAuthor"></p>
+                </div>
+            </div>
+
+            <!-- Action buttons row -->
+            <div class="actions-row">
+                <button class="action-btn break-btn" id="breakBtn">
+                    <span>☕</span> Take a Break
+                </button>
+                <button class="action-btn refresh-btn" id="refreshBtn" title="New quote">↻ New quote</button>
+            </div>
+
+            <!-- Take a Break panel -->
+            <div class="break-panel" id="breakPanel" style="display:none;">
+                <div class="break-content" id="breakContent"></div>
+                <button class="break-close-btn" id="breakCloseBtn">✓ I feel better</button>
+            </div>
+
+            <!-- Daily Intention card -->
+            <div class="intention-card">
+                <div class="intention-header">
+                    <span class="intention-icon">✦</span>
+                    <span class="intention-title">Daily Intention</span>
+                    <button class="intention-save-btn" id="intentionSaveBtn">Save</button>
+                </div>
+                <div class="intention-row">
+                    <label class="intention-label" for="intentionFocus">🎯 Today I want to</label>
+                    <input type="text" id="intentionFocus" class="intention-input" placeholder="accomplish one thing…"
+                        maxlength="120" />
+                </div>
+                <div class="intention-divider"></div>
+                <div class="intention-row">
+                    <label class="intention-label" for="intentionWin">🌟 I'm proud I</label>
+                    <input type="text" id="intentionWin" class="intention-input"
+                        placeholder="fill this in at day's end…" maxlength="120" />
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ── Footer ───────────────────────────────────────────── -->
+        <footer class="footer">
+            <span class="footer-text">Made with 🌿 by PulseCheck</span>
+            <a class="footer-link" href="https://github.com" target="_blank">View on GitHub</a>
+        </footer>
+
+    </div>
+
+    <!-- ── Settings panel ───────────────────────────────────── -->
+    <div class="settings-overlay" id="settingsOverlay" style="display:none;">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title">Settings</h2>
+                <button class="settings-close-btn" id="settingsCloseBtn">✕</button>
+            </div>
+            <label class="settings-label" for="userName">Your Name</label>
+            <input type="text" id="userName" class="settings-input" placeholder="Enter your name…" maxlength="30" />
+            <button class="settings-save-btn" id="settingsSaveBtn">Save</button>
+        </div>
+    </div>
+
+    <script src="../shared.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

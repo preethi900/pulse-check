@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="container" id="app">
+    <header class="header">
+      <div class="logo-area">
+        <div class="pulse-dot"></div>
+        <span class="logo-text">PulseCheck</span>
+      </div>
+      <button class="phase-badge" id="phaseBadge" title="Click to silence notifications">Loading...</button>
+    </header>
+
+    <main class="main-content">
+      <div class="greeting-section">
+        <p class="greeting-sub" id="greetingTime">Good morning</p>
+        <span class="greeting-sep"></span>
+        <span class="greeting-name" id="greetingName">there</span>
+      </div>
+
+      <div class="quote-card" id="quoteCard">
+        <div class="loading-state" id="loadingState">
+          <div class="spinner"></div>
+          <p>Gathering your moment...</p>
+        </div>
+        <div class="quote-content" id="quoteContent" style="display:none;">
+          <p class="quote-text" id="quoteText"></p>
+          <p class="quote-author" id="quoteAuthor"></p>
+        </div>
+      </div>
+
+      <button class="stuck-button" id="stuckBtn">
+        <span class="btn-icon">🌀</span>
+        <span>Take a Break</span>
+      </button>
+
+      <div class="reset-panel" id="resetPanel" style="display:none;">
+        <div class="reset-content" id="resetContent"></div>
+        <button class="close-reset" id="closeResetBtn">✓ Done, I feel better</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button class="refresh-btn" id="refreshBtn" title="Refresh quote">↻</button>
+        <button class="settings-btn" id="settingsBtn" title="Settings">⚙</button>
+      </div>
+    </footer>
+
+    <!-- Deep Focus: Silenced Banner -->
+    <div class="focus-toast" id="focusPanel" style="display:none;">
+      <span class="focus-toast-icon">🔕</span>
+      <span class="focus-toast-text">Notifications Silenced</span>
+      <span class="focus-toast-timer" id="focusTimer">20:00</span>
+      <button class="focus-end-btn" id="focusEndBtn">Turn off</button>
+    </div>
+
+    <div class="intention-card" id="intentionCard">
+      <div class="intention-header">
+        <span class="intention-icon">✦</span>
+        <span class="intention-title">Daily Intention</span>
+        <button class="intention-save-btn" id="intentionSaveBtn">Save</button>
+      </div>
+      <div class="intention-row">
+        <label class="intention-label" for="intentionFocus">🎯 Today I want to</label>
+        <input type="text" id="intentionFocus" class="intention-input" placeholder="accomplish one thing..."
+          maxlength="100" />
+      </div>
+      <div class="intention-divider"></div>
+      <div class="intention-row">
+        <label class="intention-label" for="intentionWin">🌟 I'm proud I</label>
+        <input type="text" id="intentionWin" class="intention-input" placeholder="fill this in at day's end..."
+          maxlength="100" />
+      </div>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel" style="display:none;">
+      <h3 class="settings-title">Settings</h3>
+      <label class="setting-label" for="userName">Your Name</label>
+      <input type="text" id="userName" class="setting-input" placeholder="Enter your name" maxlength="30" />
+      <button class="save-btn" id="saveSettingsBtn">Save</button>
+    </div>
+  </div>
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
