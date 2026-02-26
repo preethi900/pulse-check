@@ -120,18 +120,3 @@ Click the **phase badge** (top-right) to activate:
 - Quotes refresh on every popup open (fresh every time)
 - Phase recalculated on every popup/tab open
 
----
-
-## 🎨 Design Philosophy
-
-**Zen · Botanical · Premium**
-
-- Sage green (`#4d8a68`) and soft blue palette
-- Glassmorphism cards with backdrop blur
-- Phase-specific gradient backgrounds that shift throughout the day
-- Smooth micro-animations (pulse dot, fade-in-up, focus badge glow)
-- Typography: [Inter](https://fonts.google.com/specimen/Inter) + [Playfair Display](https://fonts.google.com/specimen/Playfair+Display)
-
----
-
-*Made with 🌿 — PulseCheck keeps you grounded, one moment at a time.*
