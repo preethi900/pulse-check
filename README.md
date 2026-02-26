@@ -1,30 +1,41 @@
-# 🌿 PulseCheck — Chrome Extension
+<div align="center">
+  <img src="icons/icon128.png" width="96" height="96" alt="PulseCheck Icon" />
+  <h1>PulseCheck</h1>
+  <p><strong>Context-aware mindfulness & motivation — beautifully adapted to your time of day.</strong></p>
 
-> **Context-aware, dynamic motivation for every moment of your day.**
+  <a href="https://preethi900.github.io/pulse-check/">🌐 Live Web App</a> &nbsp;·&nbsp;
+  <a href="https://github.com/preethi900/pulse-check">📦 GitHub Repo</a>
 
-PulseCheck is a lightweight Manifest V3 Chrome Extension that delivers time-sensitive motivational content, wellness prompts, and quick mental resets — beautifully integrated into your browser.
+  <br/><br/>
+
+  ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4d8a68?style=flat-square)
+  ![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-f0db4f?style=flat-square&logo=javascript&logoColor=black)
+  ![License MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+</div>
 
 ---
 
 ## ✨ Features
 
 | Feature | Description |
-|--------|-------------|
-| 🌅 **Time-Aware Phases** | Content changes automatically based on time of day (Morning / Focus / Wind-Down / Night) |
-| 💬 **Dynamic Quotes** | Fetches live quotes from [ZenQuotes](https://zenquotes.io) and [Affirmations.dev](https://affirmations.dev) APIs |
-| ☕ **Take a Break Button** | Triggers a random 1-minute mental reset (Box Breathing, 5-4-3-2-1 Grounding, Body Scan, Focus Reset) |
-| 🏆 **Daily Win Tracker** | Remembers your one small victory every day, synced via Chrome Storage |
-| 🆕 **New Tab Page** | Transforms your New Tab into a full Zen dashboard with live clock and animated gradients |
-| ⚙️ **Personalization** | Save your name to get a personalized greeting across both the popup and new tab |
+|---------|-------------|
+| 🌅 **Time-Aware Phases** | Content shifts automatically: Morning Momentum → Deep Focus → Wind-Down → Night Calm |
+| 💬 **Dynamic Quotes** | Live quotes from [ZenQuotes](https://zenquotes.io) & [Affirmations.dev](https://affirmations.dev), with curated fallbacks |
+| 🎯 **Deep Focus Mode** | Silences Chrome notifications, shows a 20-minute countdown timer, and shifts the UI to a calming blue state |
+| ☕ **Take a Break** | Random 1-minute mental reset (Box Breathing, 5-4-3-2-1 Grounding, Body Scan, One-Minute Reset) |
+| ✦ **Daily Intention** | Morning intention + end-of-day reflection, synced via Chrome Storage |
+| 🆕 **New Tab Page** | Full-viewport Zen dashboard with live clock and animated gradients |
+| ⚙️ **Personalization** | Your name in the greeting, synced across popup and new tab |
+| 🌐 **Web App** | Full standalone version deployable to [GitHub Pages](https://preethi900.github.io/pulse-check/) |
 
 ---
 
 ## 🕐 Time Phases
 
-| Time | Phase | Focus |
-|------|-------|-------|
-| 6 AM – 10 AM | 🌅 Morning Momentum | Affirmations, positive framing, gentle goals |
-| 10 AM – 5 PM | 🎯 Deep Focus | Brief, punchy reminders — breathe, stretch, small wins |
+| Time | Phase | Mood |
+|------|-------|------|
+| 6 AM – 10 AM | 🌅 Morning Momentum | Affirmations, gentle goals, positive framing |
+| 10 AM – 5 PM | 🎯 Deep Focus | Punchy reminders — breathe, small wins, stay in flow |
 | 5 PM – 10 PM | 🌙 Wind-Down | Reflective gratitude, rest, disconnecting |
 | 10 PM – 6 AM | ✨ Night Calm | Peaceful content, tomorrow's mindset |
 
@@ -33,87 +44,98 @@ PulseCheck is a lightweight Manifest V3 Chrome Extension that delivers time-sens
 ## 📦 File Structure
 
 ```
-chromeapp/
+pulse-check/
 ├── manifest.json         # Manifest V3 config
-├── background.js         # Service worker: API fetching, phase logic, alarms
+├── background.js         # Service worker: quote fetching, phase logic, focus badge
+├── shared.js             # Shared constants & utilities (used by both extension & web app)
 ├── popup.html            # Extension popup UI
-├── popup.css             # Popup styles (Zen/Glassmorphism)
-├── popup.js              # Popup logic
-├── newtab.html           # New Tab override UI
-├── newtab.css            # New Tab full-viewport styles
+├── popup.css             # Popup styles (glassmorphism, sage green)
+├── popup.js              # Popup logic (chrome.storage, deep focus, intentions)
+├── newtab.html           # New Tab override
+├── newtab.css            # Full-viewport new tab styles
 ├── newtab.js             # New Tab logic
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
 │   ├── icon48.png
-│   └── icon128.png
-└── README.md
+│   └── icon128.png       # Sage green ECG pulse on dark forest background
+└── docs/                 # GitHub Pages web app
+    ├── index.html
+    ├── style.css
+    └── app.js            # localStorage + direct fetch (no chrome.* APIs)
 ```
 
 ---
 
-## 🚀 How to Load the Unpacked Extension in Chrome
+## 🚀 Loading the Extension in Chrome
 
-1. **Open Chrome** and navigate to:
-   ```
-   chrome://extensions
-   ```
+1. Go to `chrome://extensions`
+2. Enable **Developer Mode** (top-right toggle)
+3. Click **"Load unpacked"**
+4. Select the **`pulse-check` folder** (the one containing `manifest.json`)
+5. Pin the extension via the puzzle icon in Chrome's toolbar
+6. Open a **new tab** for the full dashboard, or click the **PulseCheck icon** for the popup
 
-2. **Enable Developer Mode** by toggling the switch in the top-right corner.
+---
 
-3. Click **"Load unpacked"** (top-left button).
+## 🌐 Web App (GitHub Pages)
 
-4. In the file picker, **select the `chromeapp` folder** (the folder containing `manifest.json`).
+A standalone version — no Chrome APIs, works in any browser:
 
-5. The **PulseCheck** extension will appear in your extensions list.
+**[https://preethi900.github.io/pulse-check/](https://preethi900.github.io/pulse-check/)**
 
-6. Click the **puzzle icon** in Chrome's toolbar → click **PulseCheck** to pin it.
+All `chrome.storage` calls are replaced with `localStorage`, and quotes are fetched directly via `fetch()`. Shared logic lives in `shared.js` and is loaded by both versions.
 
-7. **Open a new tab** to see the full Zen dashboard, or **click the PulseCheck icon** to open the popup.
+---
+
+## 🎯 Deep Focus Mode
+
+Click the **phase badge** (top-right) to activate:
+
+- 🔕 Chrome notifications from PulseCheck are silenced
+- ⏱ A 20-minute countdown timer appears in the banner
+- 🌑 The popup shifts to a calming deep blue state
+- 💾 Timer state persists across popup open/close
+- Click the badge again or **"Turn off"** to exit
 
 ---
 
 ## 🔑 APIs Used
 
-| API | Purpose | CORS-Safe |
-|-----|---------|-----------|
-| [ZenQuotes](https://zenquotes.io/api/random) | Motivational quotes | ✅ |
-| [Affirmations.dev](https://affirmations.dev) | Daily affirmations (fallback) | ✅ |
+| API | Purpose |
+|-----|---------|
+| [ZenQuotes](https://zenquotes.io/api/random) | Motivational quotes |
+| [Affirmations.dev](https://affirmations.dev) | Daily affirmations (fallback) |
 
-> **Note:** If both APIs fail (e.g., offline), PulseCheck falls back to a curated local content library. You'll always see something meaningful.
-
----
-
-## 🗄️ Storage
-
-PulseCheck uses two Chrome Storage methods:
-
-| Storage | Data |
-|---------|------|
-| `chrome.storage.local` | Cached quote content (refreshed hourly or on phase change) |
-| `chrome.storage.sync` | User name, Daily Win text, Win date (synced across devices) |
+> If both APIs fail (offline), PulseCheck falls back to a curated local library — you'll always see something meaningful.
 
 ---
 
-## 🛠 Development Notes
+## � Technical Notes
 
-- Built with **Vanilla JS** — zero dependencies, zero build step needed.
-- **Manifest V3** compliant — uses service worker instead of background pages.
-- Quote content is refreshed every **60 minutes** via `chrome.alarms`.
-- The phase is recalculated on every popup/tab open to ensure correctness.
+- **Zero dependencies** — Vanilla JS, no build step required
+- **Manifest V3** — service worker, no background pages
+- **Shared logic** — `shared.js` contains pure constants/utilities used by both the extension and web app
+- **Permissions** — `storage`, `alarms`, `notifications`
+- Quotes refresh on every popup open (fresh every time)
+- Phase recalculated on every popup/tab open
 
 ---
 
 ## 🎨 Design Philosophy
 
-**Zen · Minimalist · Premium**
+**Zen · Botanical · Premium**
 
-- Soothing sage green (`#4d8a68`) and soft blue palette
+- Sage green (`#4d8a68`) and soft blue palette
 - Glassmorphism cards with backdrop blur
-- Smooth CSS animations (pulse dot, fade-in-up, spinner)
 - Phase-specific gradient backgrounds that shift throughout the day
+- Smooth micro-animations (pulse dot, fade-in-up, focus badge glow)
 - Typography: [Inter](https://fonts.google.com/specimen/Inter) + [Playfair Display](https://fonts.google.com/specimen/Playfair+Display)
 
 ---
 
-*Made with 🌿 — PulseCheck keeps you grounded, one moment at a time.*
+<div align="center">
+  <img src="icons/icon128.png" width="40" alt="PulseCheck" />
+  <br/>
+  <em>Made with 🌿 — PulseCheck keeps you grounded, one moment at a time.</em>
+</div>
