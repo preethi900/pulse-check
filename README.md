@@ -134,8 +134,4 @@ Click the **phase badge** (top-right) to activate:
 
 ---
 
-<div align="center">
-  <img src="icons/icon128.png" width="40" alt="PulseCheck" />
-  <br/>
-  <em>Made with 🌿 — PulseCheck keeps you grounded, one moment at a time.</em>
-</div>
+*Made with 🌿 — PulseCheck keeps you grounded, one moment at a time.*
